@@ -1,0 +1,829 @@
+/* 🌙 إعدادات عامة */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Cairo', sans-serif;
+  position: relative;
+}
+
+body {
+  background: linear-gradient(to bottom, 
+    #0a0e27 0%, 
+    #1a1f3a 20%, 
+    #2d1b4e 45%, 
+    #3d2862 65%, 
+    #4a3670 80%, 
+    #2d1b4e 100%);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(138, 100, 200, 0.3) 0%, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(100, 150, 220, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(138, 100, 200, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ⭐ النجوم */
+.stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px white, 0 0 12px #fff, 0 0 20px rgba(255, 255, 255, 0.6);
+  animation: twinkle ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* ⭐ النجوم المتساقطة */
+.shooting-stars {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+}
+
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 100px; height: 1px;
+  background: linear-gradient(to right, transparent, white);
+}
+
+/* 🌙 القمر */
+.moon-container {
+  position: fixed;
+  top: 60px;
+  right: 80px;
+  z-index: 3;
+}
+
+.moon {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle at 30% 30%, #fffacd, #f5e6a8 40%, #d4c575 100%);
+  border-radius: 50%;
+  box-shadow: 
+    0 0 40px rgba(255, 248, 220, 0.8),
+    0 0 80px rgba(255, 248, 220, 0.5),
+    inset -10px -10px 20px rgba(180, 160, 80, 0.5);
+  animation: moonFloat 6s infinite ease-in-out;
+}
+
+.moon-crater {
+  position: absolute;
+  background: rgba(180, 160, 80, 0.3);
+  border-radius: 50%;
+}
+
+.c1 { width: 12px; height: 12px; top: 25px; left: 20px; }
+.c2 { width: 8px; height: 8px; top: 50px; left: 45px; }
+.c3 { width: 15px; height: 15px; top: 15px; left: 55px; }
+
+.moon-glow {
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 170px; height: 170px;
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.3), transparent 70%);
+  border-radius: 50%;
+  animation: moonGlow 3s infinite ease-in-out;
+}
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+@keyframes moonGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* ☁️ الغيوم */
+.cloud {
+  position: fixed;
+  font-size: 50px;
+  opacity: 0.3;
+  z-index: 3;
+  filter: blur(2px) brightness(1.2);
+  animation: floatCloud 40s infinite linear;
+}
+
+.cloud1 { top: 120px; left: 20%; }
+.cloud2 { top: 200px; left: 60%; font-size: 40px; animation-duration: 50s; }
+.cloud3 { top: 80px; left: 40%; font-size: 60px; animation-duration: 45s; }
+
+@keyframes floatCloud {
+  0% { transform: translateX(10vw); }
+  100% { transform: translateX(-150vw); }
+}
+
+/* ✨ ضوء الماوس */
+.cursor-light {
+  position: fixed;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(255, 248, 220, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+  mix-blend-mode: screen;
+}
+
+/* 💌 الرسالة */
+.message {
+  position: fixed;
+  top: 50%;
+  right: 40px;
+  transform: translateY(-50%);
+  max-width: 340px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 2;
+  z-index: 10;
+  padding: 25px;
+  background: linear-gradient(135deg, rgba(45, 27, 78, 0.6), rgba(74, 54, 112, 0.4));
+  border-radius: 25px;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 2px solid rgba(255, 182, 193, 0.4);
+  box-shadow: 
+    0 15px 50px rgba(255, 20, 147, 0.3),
+    inset 0 0 20px rgba(255, 192, 203, 0.1);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: messageAppear 1.5s ease-out 0.3s forwards;
+}
+
+@keyframes messageAppear {
+  0% { opacity: 0; transform: translateY(-50%) translateX(100px) scale(0.8); }
+  100% { opacity: 1; transform: translateY(-50%) translateX(0) scale(1); }
+}
+
+.cursor-blink {
+  color: #ff1493;
+  animation: blink 1s infinite;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* 🌱 الأرض العشبية */
+.ground {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  z-index: 4;
+}
+
+.grass-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    transparent 0%,
+    rgba(34, 100, 50, 0.3) 15%,
+    #1a5d2d 40%,
+    #0d3d1d 100%);
+  box-shadow: inset 0 20px 30px rgba(0, 0, 0, 0.4);
+}
+
+.grass-layer::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(50, 150, 70, 0.8) 8px,
+    rgba(50, 150, 70, 0.8) 10px,
+    transparent 10px,
+    transparent 18px,
+    rgba(60, 170, 80, 0.6) 18px,
+    rgba(60, 170, 80, 0.6) 21px
+  );
+  mask: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-mask: linear-gradient(to bottom, black 0%, transparent 100%);
+}
+
+.grass-blades {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.grass-blade {
+  position: absolute;
+  bottom: 40px;
+  width: 3px;
+  background: linear-gradient(to top, #1a5d2d, #3fa056);
+  border-radius: 50% 50% 0 0;
+  transform-origin: bottom center;
+  animation: grassSway ease-in-out infinite;
+}
+
+@keyframes grassSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* 🌳 شجرة القلوب */
+.love {
+  position: fixed;
+  left: 50%;
+  bottom: 100px;
+  transform: translateX(-50%);
+  width: 550px;
+  height: 550px;
+  z-index: 5;
+}
+
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: bottom;
+  width: 40px;
+  height: 180px;
+  background: linear-gradient(to right,
+    #3a2817 0%,
+    #5a3a22 20%,
+    #8b5a2b 40%,
+    #a0683a 60%,
+    #8b5a2b 80%,
+    #3a2817 100%);
+  border-radius: 5px 5px 0 0;
+  box-shadow: 
+    0 0 20px rgba(0, 0, 0, 0.5),
+    inset -5px 0 8px rgba(0, 0, 0, 0.4);
+  animation: treeGrow 1.5s ease-out forwards;
+}
+
+.tree-trunk::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: 
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 15px,
+      rgba(0, 0, 0, 0.2) 15px,
+      rgba(0, 0, 0, 0.2) 17px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 30px,
+      rgba(255, 255, 255, 0.08) 30px,
+      rgba(255, 255, 255, 0.08) 32px
+    );
+  border-radius: 5px 5px 0 0;
+}
+
+.tree-base {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 25px;
+  background: radial-gradient(ellipse, #5a3a22 30%, #3a2817 70%, transparent 100%);
+  border-radius: 50%;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes treeGrow {
+  0% { transform: translateX(-50%) scaleY(0); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+
+/* 💖 القلوب */
+.block {
+  position: absolute;
+  width: 100%;
+  height: 400px;
+  top: 0;
+  left: 0;
+}
+
+.block heart {
+  width: 35px;
+  height: 35px;
+  position: absolute;
+  background-size: contain;
+  background-repeat: no-repeat;
+  box-sizing: border-box;
+  display: block;
+  opacity: 0;
+  transform: scale(0);
+  filter: drop-shadow(0 2px 8px rgba(255, 20, 147, 0.6));
+  animation: heartPop 0.6s ease-out forwards, heartGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes heartPop {
+  0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+  60% { opacity: 1; transform: scale(1.3) rotate(10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes heartGlow {
+  0%, 100% { filter: drop-shadow(0 2px 8px rgba(255, 20, 147, 0.6)); }
+  50% { filter: drop-shadow(0 2px 15px rgba(255, 20, 147, 1)) brightness(1.3); }
+}
+
+/* 🐶 بروكي - SVG */
+.brocky-area {
+  position: fixed;
+  bottom: 60px;
+  left: 0;
+  width: 200px;
+  height: 170px;
+  z-index: 15;
+  animation: brockyRun 18s infinite linear;
+}
+
+@keyframes brockyRun {
+  0%   { left: 3%; transform: scaleX(1); }
+  22%  { left: 28%; transform: scaleX(1); }
+  25%  { left: 31%; transform: scaleX(-1); }
+  48%  { left: 72%; transform: scaleX(-1); }
+  51%  { left: 75%; transform: scaleX(1); }
+  73%  { left: 40%; transform: scaleX(1); }
+  76%  { left: 37%; transform: scaleX(-1); }
+  95%  { left: 6%; transform: scaleX(-1); }
+  98%  { left: 3%; transform: scaleX(1); }
+  100% { left: 3%; transform: scaleX(1); }
+}
+
+.chasing-butterfly {
+  position: absolute;
+  top: 20px;
+  right: -15px;
+  font-size: 28px;
+  z-index: 16;
+  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.7));
+  animation: chaseButterfly 2s infinite ease-in-out;
+}
+
+@keyframes chaseButterfly {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  25% { transform: translate(-20px, -25px) rotate(15deg); }
+  50% { transform: translate(-10px, -15px) rotate(-8deg); }
+  75% { transform: translate(-25px, -5px) rotate(20deg); }
+}
+
+.dog-container {
+  position: relative;
+  width: 200px;
+  height: 170px;
+  animation: bodyHop 0.6s infinite ease-in-out;
+}
+
+@keyframes bodyHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.dog-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.dog-shadow {
+  position: absolute;
+  bottom: 5px;
+  left: 40px;
+  width: 120px;
+  height: 12px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.6) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: shadowPulse 0.6s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes shadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.5; }
+  50% { transform: scaleX(0.85); opacity: 0.3; }
+}
+
+.svg-tail {
+  transform-origin: 155px 85px;
+  animation: svgTailWag 0.3s infinite ease-in-out;
+}
+
+@keyframes svgTailWag {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(25deg); }
+}
+
+.svg-head {
+  transform-origin: 55px 80px;
+  animation: svgHeadBob 1.2s infinite ease-in-out;
+}
+
+@keyframes svgHeadBob {
+  0%, 100% { transform: rotate(-3deg) translateY(0); }
+  50% { transform: rotate(3deg) translateY(-2px); }
+}
+
+.svg-ear-right {
+  transform-origin: 78px 30px;
+  animation: svgEarWag 0.8s infinite ease-in-out;
+}
+
+.svg-ear-left {
+  transform-origin: 32px 30px;
+  animation: svgEarWag 0.8s infinite ease-in-out 0.4s;
+}
+
+@keyframes svgEarWag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+.svg-leg-front-right {
+  transform-origin: 90px 125px;
+  animation: svgLegRun1 0.4s infinite;
+}
+
+.svg-leg-front-left {
+  transform-origin: 75px 128px;
+  animation: svgLegRun2 0.4s infinite;
+}
+
+.svg-leg-back-right {
+  transform-origin: 135px 120px;
+  animation: svgLegRun2 0.4s infinite 0.2s;
+}
+
+.svg-leg-back-left {
+  transform-origin: 120px 123px;
+  animation: svgLegRun1 0.4s infinite 0.2s;
+}
+
+@keyframes svgLegRun1 {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+}
+
+@keyframes svgLegRun2 {
+  0%, 100% { transform: rotate(15deg); }
+  50% { transform: rotate(-15deg); }
+}
+
+.fur-piece {
+  animation: furSway 0.5s infinite ease-in-out;
+  transform-origin: center top;
+}
+
+.fp1 { animation-delay: 0s; }
+.fp2 { animation-delay: 0.1s; }
+.fp3 { animation-delay: 0.2s; }
+.fp4 { animation-delay: 0.15s; }
+.fp5 { animation-delay: 0.05s; }
+
+.head-fur-1 { animation-delay: 0s; }
+.head-fur-2 { animation-delay: 0.15s; }
+.head-fur-3 { animation-delay: 0.3s; }
+
+.white-fur-piece {
+  animation: furSway 0.5s infinite ease-in-out;
+  transform-origin: center top;
+}
+
+.wf1 { animation-delay: 0.1s; }
+.wf2 { animation-delay: 0.25s; }
+
+@keyframes furSway {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-2px); }
+}
+
+.svg-tongue {
+  animation: svgTongue 0.4s infinite alternate;
+  transform-origin: 55px 91px;
+}
+
+@keyframes svgTongue {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(1.3); }
+}
+
+.svg-eyes {
+  animation: svgBlink 4s infinite;
+  transform-origin: center;
+}
+
+@keyframes svgBlink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.dog-name {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: #6a0030;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 230, 240, 0.95));
+  padding: 4px 12px;
+  border-radius: 15px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 105, 180, 0.6);
+  z-index: 20;
+}
+
+/* ⏱️ العداد - أقصى اليسار أسفل */
+.counter {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  text-align: center;
+  z-index: 20;
+  background: linear-gradient(135deg, rgba(45, 27, 78, 0.7), rgba(74, 54, 112, 0.6));
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 15px 20px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 182, 193, 0.5);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: counterAppear 1.5s ease-out 1s forwards;
+}
+
+@keyframes counterAppear {
+  0% { opacity: 0; transform: translateX(-100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.counter-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 12px;
+  text-shadow: 0 2px 6px rgba(255, 20, 147, 0.6);
+}
+
+.counter-numbers {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(135deg, #ff69b4, #ff1493, #c9184a);
+  padding: 10px 12px;
+  border-radius: 15px;
+  min-width: 60px;
+  box-shadow: 
+    0 6px 15px rgba(255, 20, 147, 0.5),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.2),
+    inset 0 3px 8px rgba(255, 255, 255, 0.3);
+  animation: timeBoxPulse 2s infinite ease-in-out;
+}
+
+@keyframes timeBoxPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.time-box span {
+  font-size: 22px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.time-box small {
+  font-size: 10px;
+  color: white;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+/* 💖 القلوب المتساقطة */
+.falling-hearts {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.falling-heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 5px rgba(255, 20, 147, 0.6));
+}
+
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* 🌸 البتلات */
+.petals {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.petal {
+  position: absolute;
+  font-size: 18px;
+  animation: petalFall linear infinite;
+}
+
+@keyframes petalFall {
+  0% { transform: translateY(-100px) translateX(0) rotate(0deg); opacity: 1; }
+  50% { transform: translateY(50vh) translateX(60px) rotate(180deg); }
+  100% { transform: translateY(100vh) translateX(-60px) rotate(360deg); opacity: 0; }
+}
+
+/* 🦋 الفراشات */
+.butterflies {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.butterfly {
+  position: absolute;
+  font-size: 28px;
+  animation: flyButterfly 15s infinite ease-in-out;
+  filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.6));
+}
+
+@keyframes flyButterfly {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(250px, -120px) rotate(20deg); }
+  50% { transform: translate(450px, 60px) rotate(-10deg); }
+  75% { transform: translate(120px, 170px) rotate(15deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* 🎆 الألعاب النارية */
+.fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* 💫 القلب النابض */
+.big-heart {
+  position: fixed;
+  font-size: 80px;
+  pointer-events: none;
+  z-index: 50;
+  animation: bigHeartPulse 1s ease-out forwards;
+}
+
+@keyframes bigHeartPulse {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  50% { transform: translate(-50%, -50%) scale(2); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+}
+
+/* ✨ اليراعات */
+.fireflies {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.firefly {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffeb3b;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #ffeb3b, 0 0 16px #fff176;
+  animation: firefly 8s infinite ease-in-out;
+}
+
+@keyframes firefly {
+  0%, 100% { opacity: 0; transform: translate(0, 0); }
+  25% { opacity: 1; transform: translate(30px, -40px); }
+  50% { opacity: 0.5; transform: translate(60px, -20px); }
+  75% { opacity: 1; transform: translate(20px, -60px); }
+}
+
+/* 📱 الموبايل */
+@media (max-width: 768px) {
+  .message {
+    right: 15px;
+    left: 15px;
+    max-width: none;
+    font-size: 14px;
+    padding: 15px;
+    top: 100px;
+    transform: none;
+    line-height: 1.7;
+  }
+
+  @keyframes messageAppear {
+    0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .love { width: 320px; height: 400px; bottom: 180px; }
+  .moon-container { top: 30px; right: 30px; }
+  .moon { width: 60px; height: 60px; }
+  .moon-glow { width: 120px; height: 120px; top: -30px; left: -30px; }
+  .c1, .c2, .c3 { transform: scale(0.7); }
+  
+  .counter { padding: 10px 12px; bottom: 10px; left: 10px; }
+  .counter-title { font-size: 12px; margin-bottom: 8px; }
+  .time-box { min-width: 48px; padding: 6px 8px; }
+  .time-box span { font-size: 18px; }
+  .time-box small { font-size: 9px; }
+  .counter-numbers { gap: 5px; }
+  
+  .brocky-area { transform: scale(0.75); bottom: 150px; }
+  .ground { height: 120px; }
+}

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بتولتي 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ⭐ النجوم -->
+  <div class="stars" id="stars"></div>
+  <div class="shooting-stars" id="shootingStars"></div>
+
+  <!-- 🌙 القمر -->
+  <div class="moon-container">
+    <div class="moon">
+      <div class="moon-crater c1"></div>
+      <div class="moon-crater c2"></div>
+      <div class="moon-crater c3"></div>
+    </div>
+    <div class="moon-glow"></div>
+  </div>
+
+  <!-- ☁️ الغيوم -->
+  <div class="cloud cloud1">☁️</div>
+  <div class="cloud cloud2">☁️</div>
+  <div class="cloud cloud3">☁️</div>
+
+  <!-- ✨ ضوء الماوس -->
+  <div class="cursor-light" id="cursorLight"></div>
+
+  <!-- 💌 الرسالة -->
+  <div class="message" id="messageBox">
+    <p id="typewriter"></p>
+    <span class="cursor-blink">|</span>
+  </div>
+
+  <!-- 🌱 الأرض العشبية -->
+  <div class="ground">
+    <div class="grass-layer"></div>
+    <div class="grass-blades" id="grassBlades"></div>
+  </div>
+
+  <!-- 🌳 شجرة القلوب -->
+  <div class="love" id="loveTree">
+    <div class="tree-trunk"></div>
+    <div class="tree-base"></div>
+    <div class="block" id="block"></div>
+  </div>
+
+  <!-- 🐶 بروكي + الفراشة -->
+  <div class="brocky-area" id="brockyArea">
+    <div class="chasing-butterfly" id="chasingButterfly">🦋</div>
+
+    <div class="dog-container" id="brocky">
+      <div class="dog-name">بروكي 🖤</div>
+      <div class="dog-shadow"></div>
+      
+      <svg class="dog-svg" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
+        
+        <!-- الذيل -->
+        <g class="svg-tail">
+          <path d="M 155 85 Q 180 75 185 55 Q 188 45 182 40" 
+                stroke="#0a0a0a" stroke-width="14" stroke-linecap="round" fill="none"/>
+          <path d="M 155 85 Q 180 75 185 55 Q 188 45 182 40" 
+                stroke="#1a1a1a" stroke-width="10" stroke-linecap="round" fill="none"/>
+          <circle cx="165" cy="75" r="7" fill="#0a0a0a"/>
+          <circle cx="175" cy="65" r="8" fill="#1a1a1a"/>
+          <circle cx="183" cy="52" r="7" fill="#0a0a0a"/>
+          <circle cx="185" cy="42" r="6" fill="#1a1a1a"/>
+          <circle cx="170" cy="82" r="6" fill="#2a2a2a"/>
+        </g>
+
+        <!-- الأرجل الخلفية -->
+        <g class="svg-leg-back-right">
+          <ellipse cx="135" cy="135" rx="9" ry="20" fill="#0a0a0a"/>
+          <ellipse cx="135" cy="152" rx="12" ry="6" fill="#000"/>
+        </g>
+        <g class="svg-leg-back-left">
+          <ellipse cx="120" cy="138" rx="9" ry="18" fill="#1a1a1a"/>
+          <ellipse cx="120" cy="152" rx="11" ry="5" fill="#000"/>
+        </g>
+
+        <!-- الجسم -->
+        <g class="svg-body">
+          <ellipse cx="105" cy="100" rx="45" ry="32" fill="#0a0a0a"/>
+          
+          <circle cx="70" cy="115" r="12" fill="#1a1a1a"/>
+          <circle cx="85" cy="122" r="11" fill="#0a0a0a"/>
+          <circle cx="100" cy="125" r="12" fill="#1a1a1a"/>
+          <circle cx="115" cy="125" r="11" fill="#0a0a0a"/>
+          <circle cx="130" cy="120" r="12" fill="#1a1a1a"/>
+          <circle cx="145" cy="110" r="11" fill="#0a0a0a"/>
+          
+          <circle cx="75" cy="95" r="14" fill="#1a1a1a"/>
+          <circle cx="92" cy="88" r="15" fill="#0a0a0a"/>
+          <circle cx="110" cy="85" r="16" fill="#1a1a1a"/>
+          <circle cx="128" cy="88" r="14" fill="#0a0a0a"/>
+          <circle cx="142" cy="95" r="12" fill="#1a1a1a"/>
+          
+          <circle cx="85" cy="78" r="11" fill="#2a2a2a"/>
+          <circle cx="100" cy="72" r="12" fill="#1a1a1a"/>
+          <circle cx="118" cy="72" r="12" fill="#2a2a2a"/>
+          <circle cx="135" cy="78" r="10" fill="#1a1a1a"/>
+          
+          <g class="fur-swaying">
+            <ellipse cx="75" cy="130" rx="6" ry="10" fill="#1a1a1a" class="fur-piece fp1"/>
+            <ellipse cx="90" cy="135" rx="6" ry="12" fill="#0a0a0a" class="fur-piece fp2"/>
+            <ellipse cx="105" cy="137" rx="6" ry="12" fill="#1a1a1a" class="fur-piece fp3"/>
+            <ellipse cx="120" cy="135" rx="6" ry="11" fill="#0a0a0a" class="fur-piece fp4"/>
+            <ellipse cx="135" cy="130" rx="6" ry="10" fill="#1a1a1a" class="fur-piece fp5"/>
+          </g>
+        </g>
+
+        <!-- الشعر الأبيض على الصدر -->
+        <g class="svg-white-chest">
+          <ellipse cx="82" cy="118" rx="15" ry="22" fill="#ffffff"/>
+          <circle cx="75" cy="108" r="7" fill="#ffffff"/>
+          <circle cx="82" cy="105" r="8" fill="#f8f8f8"/>
+          <circle cx="90" cy="108" r="7" fill="#ffffff"/>
+          <circle cx="72" cy="118" r="7" fill="#f0f0f0"/>
+          <circle cx="82" cy="120" r="9" fill="#ffffff"/>
+          <circle cx="92" cy="118" r="7" fill="#f8f8f8"/>
+          <circle cx="75" cy="130" r="7" fill="#ffffff"/>
+          <circle cx="85" cy="135" r="8" fill="#f0f0f0"/>
+          <circle cx="92" cy="130" r="6" fill="#ffffff"/>
+          <ellipse cx="78" cy="140" rx="5" ry="8" fill="#ffffff" class="white-fur-piece wf1"/>
+          <ellipse cx="88" cy="142" rx="5" ry="9" fill="#f8f8f8" class="white-fur-piece wf2"/>
+        </g>
+
+        <!-- الأرجل الأمامية -->
+        <g class="svg-leg-front-right">
+          <ellipse cx="90" cy="138" rx="9" ry="18" fill="#1a1a1a"/>
+          <ellipse cx="90" cy="152" rx="11" ry="5" fill="#000"/>
+          <circle cx="87" cy="128" r="6" fill="#0a0a0a"/>
+          <circle cx="93" cy="130" r="5" fill="#1a1a1a"/>
+        </g>
+        <g class="svg-leg-front-left">
+          <ellipse cx="75" cy="140" rx="9" ry="16" fill="#0a0a0a"/>
+          <ellipse cx="75" cy="152" rx="10" ry="5" fill="#000"/>
+          <circle cx="72" cy="130" r="5" fill="#1a1a1a"/>
+        </g>
+
+        <!-- الرأس -->
+        <g class="svg-head">
+          <ellipse cx="55" cy="75" rx="32" ry="28" fill="#0a0a0a"/>
+          
+          <circle cx="30" cy="70" r="12" fill="#1a1a1a"/>
+          <circle cx="35" cy="55" r="13" fill="#0a0a0a"/>
+          <circle cx="50" cy="48" r="14" fill="#1a1a1a"/>
+          <circle cx="65" cy="50" r="13" fill="#0a0a0a"/>
+          <circle cx="78" cy="60" r="12" fill="#1a1a1a"/>
+          <circle cx="80" cy="75" r="10" fill="#0a0a0a"/>
+          
+          <ellipse cx="42" cy="55" rx="7" ry="12" fill="#1a1a1a" class="fur-piece head-fur-1"/>
+          <ellipse cx="58" cy="50" rx="7" ry="13" fill="#0a0a0a" class="fur-piece head-fur-2"/>
+          <ellipse cx="72" cy="55" rx="7" ry="12" fill="#1a1a1a" class="fur-piece head-fur-3"/>
+          
+          <g class="svg-ear-right">
+            <ellipse cx="78" cy="45" rx="10" ry="20" fill="#0a0a0a" transform="rotate(20 78 45)"/>
+            <ellipse cx="78" cy="45" rx="6" ry="15" fill="#ff9eb5" transform="rotate(20 78 45)" opacity="0.5"/>
+            <circle cx="76" cy="35" r="5" fill="#1a1a1a"/>
+            <circle cx="82" cy="55" r="6" fill="#0a0a0a"/>
+          </g>
+          
+          <g class="svg-ear-left">
+            <ellipse cx="32" cy="45" rx="10" ry="20" fill="#0a0a0a" transform="rotate(-20 32 45)"/>
+            <ellipse cx="32" cy="45" rx="6" ry="15" fill="#ff9eb5" transform="rotate(-20 32 45)" opacity="0.5"/>
+            <circle cx="34" cy="35" r="5" fill="#1a1a1a"/>
+            <circle cx="28" cy="55" r="6" fill="#0a0a0a"/>
+          </g>
+
+          <g class="svg-eyes">
+            <ellipse cx="65" cy="72" rx="5" ry="5" fill="white"/>
+            <ellipse cx="65" cy="73" rx="3.5" ry="3.5" fill="#3a1a0a"/>
+            <circle cx="65" cy="73" r="2" fill="#000"/>
+            <circle cx="66" cy="71" r="1.2" fill="white"/>
+            
+            <ellipse cx="45" cy="72" rx="5" ry="5" fill="white"/>
+            <ellipse cx="45" cy="73" rx="3.5" ry="3.5" fill="#3a1a0a"/>
+            <circle cx="45" cy="73" r="2" fill="#000"/>
+            <circle cx="46" cy="71" r="1.2" fill="white"/>
+          </g>
+
+          <g class="svg-muzzle">
+            <ellipse cx="55" cy="88" rx="16" ry="12" fill="#ffffff"/>
+            <circle cx="45" cy="85" r="5" fill="#ffffff"/>
+            <circle cx="65" cy="85" r="5" fill="#f8f8f8"/>
+            <circle cx="48" cy="95" r="5" fill="#ffffff"/>
+            <circle cx="62" cy="95" r="5" fill="#f0f0f0"/>
+            <circle cx="55" cy="98" r="6" fill="#ffffff"/>
+            
+            <ellipse cx="55" cy="82" rx="7" ry="5" fill="#1a1a1a"/>
+            <ellipse cx="55" cy="82" rx="6" ry="4" fill="#000"/>
+            <circle cx="53" cy="80" r="1.5" fill="#555"/>
+            
+            <path d="M 55 88 Q 55 94 50 94" stroke="#3a1a0a" stroke-width="1.5" fill="none"/>
+            <path d="M 55 88 Q 55 94 60 94" stroke="#3a1a0a" stroke-width="1.5" fill="none"/>
+            <path d="M 50 94 Q 48 96 45 95" stroke="#3a1a0a" stroke-width="1.5" fill="none"/>
+            <path d="M 60 94 Q 62 96 65 95" stroke="#3a1a0a" stroke-width="1.5" fill="none"/>
+            
+            <ellipse cx="55" cy="96" rx="3" ry="5" fill="#ff4d6d" class="svg-tongue"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ⏱️ العداد -->
+  <div class="counter" id="counterBox">
+    <div class="counter-title">💕 نحن معاً منذ 💕</div>
+    <div class="counter-numbers">
+      <div class="time-box">
+        <span id="days">0</span>
+        <small>يوم</small>
+      </div>
+      <div class="time-box">
+        <span id="hours">0</span>
+        <small>ساعة</small>
+      </div>
+      <div class="time-box">
+        <span id="minutes">0</span>
+        <small>دقيقة</small>
+      </div>
+      <div class="time-box">
+        <span id="seconds">0</span>
+        <small>ثانية</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💖 المؤثرات -->
+  <div class="falling-hearts" id="fallingHearts"></div>
+  <div class="petals" id="petals"></div>
+  <div class="butterflies" id="butterflies"></div>
+  <div class="fireworks" id="fireworks"></div>
+  <div class="fireflies" id="fireflies"></div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
